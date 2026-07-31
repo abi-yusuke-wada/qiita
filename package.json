@@ -1,5 +1,19 @@
 {
+  "scripts": {
+    "lint": "npm run lint:text && npm run lint:articles",
+    "lint:text": "textlint \"public/**/*.md\"",
+    "lint:articles": "node scripts/lint-articles.mjs",
+    "lint:fix": "textlint --fix \"public/**/*.md\"",
+    "test": "node --test scripts/lint-articles.test.mjs",
+    "ci": "npm test && npm run lint"
+  },
   "dependencies": {
     "@qiita/qiita-cli": "^1.9.1"
+  },
+  "devDependencies": {
+    "textlint": "^15.7.1",
+    "textlint-rule-preset-ja-technical-writing": "^12.0.2",
+    "textlint-rule-prh": "^6.1.0",
+    "yaml": "^2.9.0"
   }
 }

@@ -1,0 +1,8 @@
+version: 1
+
+rules:
+  - expected: $1
+    pattern: /([がのをにはへともや])\s+\1/
+    specs:
+      - from: 開発環境の の構成
+        to: 開発環境の構成
