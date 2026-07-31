@@ -1,5 +1,7 @@
 .DEFAULT_GOAL := help
 
+NIX := nix develop --command
+
 .PHONY: help setup ci test lint lint-text lint-articles lint-fix preview
 
 help: ## 利用可能なコマンドを表示
@@ -18,25 +20,25 @@ help: ## 利用可能なコマンドを表示
 	@echo "  make preview        Qiita Previewを起動"
 
 setup: ## 依存パッケージをインストール
-	npm ci
+	@$(NIX) npm ci
 
 ci: ## テストと全lintを実行
-	npm run ci
+	@$(NIX) npm run ci
 
 test: ## 記事構成lintのテストを実行
-	npm test
+	@$(NIX) npm test
 
 lint: ## 文章と記事構成をlint
-	npm run lint
+	@$(NIX) npm run lint
 
 lint-text: ## 誤字脱字をlint
-	npm run lint:text
+	@$(NIX) npm run lint:text
 
 lint-articles: ## Front Matterと記事構成をlint
-	npm run lint:articles
+	@$(NIX) npm run lint:articles
 
 lint-fix: ## 自動修正可能な文章lintを修正
-	npm run lint:fix
+	@$(NIX) npm run lint:fix
 
 preview: ## Qiita Previewを起動
-	npx qiita preview
+	@$(NIX) npx qiita preview

@@ -12,7 +12,7 @@
 3. 記事を書いたら、必ず `make ci` を実行する。
 4. `make ci` が成功してから作業完了を報告する。
 
-direnvが読み込まれない非対話環境では、`direnv exec . make ci` を使用する。
+各Makeターゲットは `nix develop --command` で実行環境を読み込む。ホストにGNU Makeがない場合は、`nix develop --command make ci` を使用する。
 
 ## 最小ルール
 
