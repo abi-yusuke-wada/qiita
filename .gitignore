@@ -24,3 +24,6 @@ Thumbs.db
 # Nix
 result
 .direnv/
+
+# qiita記事キャッシュ
+public/.remote/
