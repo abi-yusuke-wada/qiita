@@ -24,3 +24,49 @@ jobs:
 
       - name: Check articles
         run: make ci
+
+  # mainにマージされたら、新しい記事（id: null）と変更された記事をQiitaに投稿する
+  # 投稿したくない記事は Front Matter を ignorePublish: true にしておく
+  publish:
+    needs: lint
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      contents: write
+    concurrency:
+      group: publish-articles
+      cancel-in-progress: false
+
+    steps:
+      # 直前の投稿で bot が id をコミットしている場合に備え、起動したコミットではなく最新のmainを使う
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          ref: main
+
+      - name: Install Nix
+        uses: DeterminateSystems/determinate-nix-action@v3
+
+      - name: Install dependencies
+        run: make setup
+
+      - name: Publish articles
+        env:
+          QIITA_TOKEN: ${{ secrets.QIITA_SECRET }}
+        run: make publish
+
+      # 投稿するとQiita CLIが id と updated_at を書き込むので、mainに反映して二重投稿を防ぐ
+      # Qiitaから取り込まれた、リポジトリにない記事（public/<id>.md）はコミットしない
+      - name: Commit published articles
+        run: |
+          git add --update public/
+          if git diff --cached --quiet; then
+            echo "反映する変更はありません"
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Qiitaへの投稿結果（id・updated_at）を反映"
+          git pull --rebase origin main
+          git push origin HEAD:main
