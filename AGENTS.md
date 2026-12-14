@@ -11,6 +11,7 @@
 2. `public/` 配下の記事を作成または編集する。
 3. 記事を書いたら、必ず `make ci` を実行する。
 4. `make ci` が成功してから作業完了を報告する。
+5. PRを作るときは、`.claude/skills/create-article-pr/SKILL.md` の手順に従う。
 
 各Makeターゲットは `nix develop --command` で実行環境を読み込む。ホストにGNU Makeがない場合は、`nix develop --command make ci` を使用する。
 
@@ -19,3 +20,4 @@
 - QiitaのFront Matter形式を維持する。
 - 誤字脱字だけでなく、記事構成と見出し階層も確認する。
 - Qiitaへの公開・更新は、ユーザーから明示的に依頼された場合だけ行う。
+- mainにマージするとCIが記事をQiitaに投稿するため、PRはマージしない。

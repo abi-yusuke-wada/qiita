@@ -2,6 +2,9 @@ name: Article CI
 
 on:
   push:
+    # PRのプレビュー画像の置き場（make pr-preview が使う）。記事がないのでCIの対象外にする
+    branches-ignore:
+      - pr-assets
   pull_request:
 
 permissions:
