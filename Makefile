@@ -2,7 +2,7 @@
 
 NIX := nix develop --command
 
-.PHONY: help setup ci test lint lint-text lint-articles lint-fix preview
+.PHONY: help setup ci test lint lint-text lint-articles lint-fix preview publish
 
 help: ## 利用可能なコマンドを表示
 	@echo "セットアップ"
@@ -18,6 +18,10 @@ help: ## 利用可能なコマンドを表示
 	@echo ""
 	@echo "執筆"
 	@echo "  make preview        Qiita Previewを起動"
+	@echo ""
+	@echo "公開"
+	@echo "  make publish        新しい記事と変更した記事をQiitaに投稿（通常はmainへのマージ時にCIが実行）"
+	@echo "                      手元で実行すると public/ にある未コミットの記事も投稿されるので注意"
 
 setup: ## 依存パッケージをインストール
 	@$(NIX) npm ci
@@ -42,3 +46,6 @@ lint-fix: ## 自動修正可能な文章lintを修正
 
 preview: ## Qiita Previewを起動
 	@$(NIX) npx qiita preview
+
+publish: ## 新しい記事と変更した記事をQiitaに投稿
+	@$(NIX) npx qiita publish --all
