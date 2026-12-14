@@ -27,3 +27,6 @@ result
 
 # qiita記事キャッシュ
 public/.remote/
+
+# プレビューのスクリーンショット（make screenshots / make pr-preview）
+.preview-screenshots/
